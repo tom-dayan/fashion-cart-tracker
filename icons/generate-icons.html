@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <h2>Icon Generator</h2>
+  <p>Open browser console and run this page to download icons</p>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Shopping bag icon
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'white';
+      ctx.lineWidth = size / 16;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const scale = size / 128;
+
+      // Bag body
+      ctx.beginPath();
+      ctx.moveTo(centerX - 25 * scale, centerY - 15 * scale);
+      ctx.lineTo(centerX - 20 * scale, centerY + 30 * scale);
+      ctx.lineTo(centerX + 20 * scale, centerY + 30 * scale);
+      ctx.lineTo(centerX + 25 * scale, centerY - 15 * scale);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Handle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY - 5 * scale, 15 * scale, Math.PI, 0, true);
+      ctx.stroke();
+
+      // Download
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon${size}.png`;
+        a.click();
+      });
+    }
+
+    // Generate all sizes
+    setTimeout(() => generateIcon(16), 100);
+    setTimeout(() => generateIcon(48), 200);
+    setTimeout(() => generateIcon(128), 300);
+
+    console.log('Icons will be downloaded automatically. Click the canvas to manually download if needed.');
+  </script>
+</body>
+</html>
